@@ -53,6 +53,8 @@ export interface CountUpInstanceProps extends CountUpOptions {
   end: number;
   start?: number;
   useEasing?: boolean;
+  prefix?: string;
+  suffix?: string;
 }
 
 export interface CommonProps extends CountUpInstanceProps {
