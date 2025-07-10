@@ -11,7 +11,7 @@ import { useEventCallback } from './helpers/useEventCallback';
 import { CountUp as CountUpJs } from 'countup.js';
 
 export interface UseCountUpProps extends CommonProps, CallbackProps {
-  ref: string | React.RefObject<HTMLElement>;
+  ref: string | React.RefObject<HTMLElement | null>;
   enableReinitialize?: boolean;
 }
 
@@ -48,8 +48,8 @@ const useCountUp = (props: UseCountUpProps): CountUpApi => {
     ...instanceProps
   } = useMemo(() => ({ ...DEFAULTS, ...filteredProps }), [props]);
 
-  const countUpRef = useRef<CountUpJs>();
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const countUpRef = useRef<CountUpJs>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(null);
   const isInitializedRef = useRef(false);
 
   const createInstance = useEventCallback(() => {

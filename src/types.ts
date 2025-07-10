@@ -69,5 +69,5 @@ export interface CallbackProps {
 }
 
 export interface RenderCounterProps extends CountUpApi {
-  countUpRef: React.RefObject<HTMLElement>;
+  countUpRef: React.RefObject<HTMLElement | null>;
 }
