@@ -120,7 +120,7 @@ const CountUp: React.FC<CountUpProps> = (props) => {
       update: updateCountUp,
       pauseResume,
       getCountUp,
-    }) as JSX.Element | null;
+    }) as React.JSX.Element | null;
   }
 
   return (
