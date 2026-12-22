@@ -1,5 +1,35 @@
 # [React CountUp](https://tr8tk.csb.app/)
 
+> [!WARNING]
+>
+> **React CountUp is deprecated.** It gets no more fixes or releases, and this repository is archived. Use [NumberFlow](https://number-flow.barvian.me) instead.
+
+## Moving to NumberFlow
+
+```bash
+npm install @number-flow/react
+```
+
+NumberFlow animates when its value changes, so start at 0 and set the real value after mount:
+
+```jsx
+import { useEffect, useState } from 'react';
+import NumberFlow from '@number-flow/react';
+
+function Revenue() {
+  const [value, setValue] = useState(0);
+  useEffect(() => setValue(1234), []);
+
+  return <NumberFlow value={value} prefix="$" />;
+}
+```
+
+Its digits roll into place instead of counting through every number. For the original effect, use [CountUp.js](https://github.com/inorganik/countUp.js) directly, the library this package wraps.
+
+Can't move yet? On Vite 8, version 6.5.3 fails with `Element type is invalid` in projects that set `"type": "module"` ([#884](https://github.com/glennreyes/react-countup/issues/884)). Use `react-countup@6.5.2` there.
+
+---
+
 [![GitHub license](https://img.shields.io/npm/l/react-countup.svg?style=flat-square)](https://github.com/glennreyes/react-countup/blob/master/LICENSE)
 [![Build Status](https://img.shields.io/travis/glennreyes/react-countup.svg?style=flat-square)](https://travis-ci.org/glennreyes/react-countup)
 [![Coverage Status](https://img.shields.io/coveralls/glennreyes/react-countup.svg?style=flat-square)](https://coveralls.io/github/glennreyes/react-countup)
